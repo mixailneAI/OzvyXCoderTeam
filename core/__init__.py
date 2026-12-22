@@ -1,0 +1,1 @@
+"""OzvyXCoderTeam core package."""
