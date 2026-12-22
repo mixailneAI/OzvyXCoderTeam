@@ -79,7 +79,7 @@ def test_user_input_event():
 def test_providers_delegates(monkeypatch):
     import ui.provider_picker as picker
     calls = []
-    monkeypatch.setattr(picker, "handle", lambda arg, cfg, echo: calls.append(arg))
+    monkeypatch.setattr(picker, "handle", lambda arg, cfg, echo, **kwargs: calls.append(arg))
     cfg, bus, out = make()
     handle_command("/providers search mistrl", cfg, bus, out.append)
     assert calls == ["search mistrl"]
@@ -179,7 +179,7 @@ def test_git_delegates(monkeypatch):
 def test_provider_alias(monkeypatch):
     import ui.provider_picker as picker
     calls = []
-    monkeypatch.setattr(picker, "handle", lambda arg, cfg, echo: calls.append(arg))
+    monkeypatch.setattr(picker, "handle", lambda arg, cfg, echo, **kwargs: calls.append(arg))
     cfg, bus, out = make()
     handle_command("/provider add mistral", cfg, bus, out.append)
     assert calls == ["add mistral"]

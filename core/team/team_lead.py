@@ -13,7 +13,6 @@ from core.deps import Provision, ensure_tool
 from core.events import EventBus
 from core.github.publish import PublishResult
 from core.history import history
-from core.llm_providers.base import LLMError
 from core.project.project import Project
 from core.sandbox.policy import PolicyError, check_path
 from core.team.agent_registry import AgentRegistry
@@ -209,7 +208,8 @@ class TeamLead:
         smoke = self._write_files(project, generated.data.get("smoke_tests"))
         if not written and (generated.text or "").strip():
             self.echo(styled("coder: пустой JSON, повторный запрос…", "yellow"))
-            generated = self._agent("coder", task + "\n\nReturn COMPLETE JSON only. Keep each file under 80 lines.", {
+            generated = self._agent(
+                "coder", task + "\n\nReturn COMPLETE JSON only. Keep each file under 80 lines.", {
                 "task": task, "project": project.name,
                 "files": project.list_files(), "errors": errors[-5:] + ["previous reply truncated"],
             })
@@ -222,7 +222,9 @@ class TeamLead:
                 return "CLARIFY", 0, files, notes, errors + ["clarify"]
             preview = (generated.text or "").strip().replace("\n", " ")[:400]
             self.echo(styled("coder вернул без файлов; ответ модели: " + preview, "yellow"))
-            return "DO NOT SHIP", 0, files, "coder returned no files (часто лимит API — подожди 2-3 мин и повтори)", errors + ["no files"]
+            return ("DO NOT SHIP", 0, files,
+                    "coder returned no files (часто лимит API — подожди 2-3 мин и повтори)",
+                    errors + ["no files"])
         files = sorted(set(written) | set(smoke))
         for iteration in range(1, self.cfg.max_iterations + 1):
             self.bus.emit("iteration", number=iteration, project=project.name)
@@ -284,7 +286,7 @@ class TeamLead:
                         "лимит API — не перезапускаю. Повтори задачу через пару минут.",
                         "bold yellow"))
                     break
-                self.echo(styled("перезапуск с учётом ошибок…", "bold yellow"))
+                self.echo(styled("restarting: перезапуск с учётом ошибок…", "bold yellow"))
                 self.bus.emit("task_restart", project=project.name)
             verdict, used, files, summary, errors = self._cycle(task, project, errors)
             total += used

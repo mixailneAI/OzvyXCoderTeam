@@ -118,8 +118,13 @@ def test_rust_compile_and_run(tmp_path):
 
     import pytest
 
+    import subprocess
+
     if shutil.which("rustc") is None:
         pytest.skip("rustc not installed")
+    probe = subprocess.run(["rustc", "--version"], capture_output=True)
+    if probe.returncode != 0:
+        pytest.skip("rustc unusable: rustup default toolchain not configured")
     source = tmp_path / "hello.rs"
     source.write_text('fn main() { println!("rust-ok"); }\n', encoding="utf-8")
     result = run_file(source, "rust", tmp_path)

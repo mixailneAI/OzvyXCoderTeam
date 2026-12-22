@@ -87,7 +87,7 @@ class Transcript:
             if self._cache is not None and self._cache_width == width:
                 return self._cache
             rows: list[tuple[str, str]] = []
-            for style, line in zip(self._styles, self._lines):
+            for style, line in zip(self._styles, self._lines, strict=False):
                 if width <= 0 or len(line) <= width:
                     rows.append((style, line))
                     continue
@@ -227,12 +227,12 @@ def home_fragments(cfg: Config, width: int) -> list[tuple[str, str]]:
             add(("class:d.key", head.rstrip()))
             add(("class:d.val", "  " + clip(value, width - 2)))
 
-    add(("class:d.title", "  OZVYX"))
+    add(("class:d.title", "  OZVYX CODER TEAM"))
     add(("class:d.sub", "  агентная команда в терминале"))
     add(("", ""))
-    field("провайдер", cfg.provider or "/providers add")
+    field("провайдер", cfg.provider or "не настроен: /providers add")
     field("модель", cfg.model or "default")
-    field("проект", cfg.active_project or "нет")
+    field("проект", cfg.active_project or "нет -> /projects")
     field("режим", f"{cfg.mode} / {cfg.max_iterations} iter")
     try:
         from core.skills.loader import load_skills
@@ -245,6 +245,7 @@ def home_fragments(cfg: Config, width: int) -> list[tuple[str, str]]:
     add(("class:d.cmd", "  текст задачи  →  агенты"))
     add(("class:d.cmd", "  /help  /providers  /projects"))
     add(("class:d.cmd", "  /skills  /git  /mode"))
+    add(("class:d.cmd", "  /lang  /iters  /key"))
     add(("", ""))
     add(("class:d.sub", clip("  Ctrl+C выход  Ctrl+L clear  PgUp/Dn", width)))
 
