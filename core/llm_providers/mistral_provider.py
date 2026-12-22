@@ -9,5 +9,5 @@ class MistralProvider(OpenAICompatibleProvider):
     id = "mistral"
     name = "Mistral AI"
     base_url = "https://api.mistral.ai/v1"
-    default_model = "mistral-small-latest"
-    preferred_models = ("mistral-small-latest", "codestral-latest", "mistral-large-latest")
+    default_model = "codestral-latest"
+    preferred_models = ("codestral-latest", "mistral-small-latest", "mistral-large-latest")

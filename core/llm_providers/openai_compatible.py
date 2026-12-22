@@ -71,7 +71,7 @@ class OpenAICompatibleProvider(LLMProvider):
 
     @classmethod
     def for_catalog(cls, pid: str, name: str, api: str, api_key: str,
-                    model: str) -> "OpenAICompatibleProvider":
+                    model: str) -> OpenAICompatibleProvider:
         """Build a one-off OpenAI-compatible provider from catalog metadata."""
         instance = cls(api_key, model=model)
         instance.id = pid

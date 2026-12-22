@@ -36,7 +36,7 @@ def headers(token: str) -> dict[str, str]:
 
 def basic_auth(token: str) -> str:
     """Base64 of x-access-token:<token> for git http.extraHeader."""
-    raw = f"x-access-token:{token}".encode("utf-8")
+    raw = f"x-access-token:{token}".encode()
     return base64.b64encode(raw).decode("ascii")
 
 

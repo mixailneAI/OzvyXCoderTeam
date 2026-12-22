@@ -60,6 +60,9 @@ def get_workspace_dir() -> Path:
 
 
 def get_cache_dir() -> Path:
+    xdg = os.environ.get("XDG_CACHE_HOME")
+    if xdg:
+        return Path(xdg) / "ozvyx"
     kind = os_kind()
     if kind == "windows":
         base = Path(os.environ.get("LOCALAPPDATA", str(Path.home() / "AppData" / "Local")))
@@ -71,6 +74,9 @@ def get_cache_dir() -> Path:
 
 
 def get_log_dir() -> Path:
+    xdg = os.environ.get("XDG_STATE_HOME")
+    if xdg:
+        return Path(xdg) / "ozvyx"
     kind = os_kind()
     if kind == "windows":
         base = Path(os.environ.get("LOCALAPPDATA", str(Path.home() / "AppData" / "Local")))
