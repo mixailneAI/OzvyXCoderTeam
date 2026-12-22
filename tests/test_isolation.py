@@ -69,3 +69,27 @@ def test_describe_mentions_limit():
     body = "\n".join(isolation.describe("restricted"))
     assert "restricted" in body
     assert "NOT blocked" in body
+
+
+def test_clean_env_preserves_rustup_home(tmp_path, monkeypatch):
+    original_home = tmp_path / "original-home"
+    rustup_home = original_home / ".rustup"
+    rustup_home.mkdir(parents=True)
+
+    monkeypatch.setenv("HOME", str(original_home))
+    monkeypatch.delenv("RUSTUP_HOME", raising=False)
+
+    env = isolation.clean_env(tmp_path / "sandbox-home")
+
+    assert env["HOME"] == str(tmp_path / "sandbox-home")
+    assert env["RUSTUP_HOME"] == str(rustup_home)
+
+
+def test_clean_env_preserves_explicit_rustup_home(tmp_path, monkeypatch):
+    rustup_home = tmp_path / "custom-rustup"
+    monkeypatch.setenv("RUSTUP_HOME", str(rustup_home))
+
+    env = isolation.clean_env(tmp_path / "sandbox-home")
+
+    assert env["HOME"] == str(tmp_path / "sandbox-home")
+    assert env["RUSTUP_HOME"] == str(rustup_home)

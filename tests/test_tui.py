@@ -1,6 +1,5 @@
-from pathlib import Path
-
 import threading
+from pathlib import Path
 
 from core.config import Config
 from ui.tui import ConfirmGate, Transcript, header

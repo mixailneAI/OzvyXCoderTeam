@@ -91,7 +91,7 @@ def test_create_repo_payload(calls):
 
 
 def test_read_file_decodes_base64(monkeypatch):
-    content = base64.b64encode("print(1)\n".encode()).decode("ascii")
+    content = base64.b64encode(b"print(1)\n").decode("ascii")
     monkeypatch.setattr(requests, "request",
                         lambda *a, **k: FakeResponse(
                             payload={"encoding": "base64", "content": content}))

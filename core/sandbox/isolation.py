@@ -66,6 +66,15 @@ def clean_env(home: Path) -> dict[str, str]:
         key: value for key, value in os.environ.items()
         if key not in _SECRET_ENV_NAMES and not key.endswith(_SECRET_ENV_SUFFIXES)
     }
+    # Preserve the Rustup toolchain while keeping the sandbox HOME isolated.
+    rustup_home = os.environ.get("RUSTUP_HOME")
+    if rustup_home:
+        env["RUSTUP_HOME"] = rustup_home
+    else:
+        default_rustup_home = Path.home() / ".rustup"
+        if default_rustup_home.is_dir():
+            env["RUSTUP_HOME"] = str(default_rustup_home)
+
     env.update({
         "HOME": str(home),
         "XDG_CONFIG_HOME": str(home / ".config"),

@@ -115,10 +115,9 @@ def test_unknown_language_returns_none(tmp_path):
 def test_rust_compile_and_run(tmp_path):
     """End-to-end compiled runner; skipped where rustc is absent."""
     import shutil
+    import subprocess
 
     import pytest
-
-    import subprocess
 
     if shutil.which("rustc") is None:
         pytest.skip("rustc not installed")

@@ -10,12 +10,12 @@ from core.config import Config
 from core.history import history
 from core.llm_providers import PROVIDERS, LLMError, LLMProvider, OpenAICompatibleProvider
 from core.provider_catalog.catalog import Catalog, load_catalog
-from core.provider_catalog.models import ProviderInfo
 from core.provider_catalog.discovery import (
     providers_for_model,
     search_providers,
     suggest_provider,
 )
+from core.provider_catalog.models import ProviderInfo
 from core.team.fallback import FallbackManager, build_order
 from ui.theme import styled
 

@@ -10,8 +10,8 @@ from core.config import Config
 from core.events import EventBus
 from core.github.publish import publish
 from core.llm_providers import PROVIDERS, LLMError
-from core.skills.loader import load_skills
 from core.provider_catalog.catalog import Catalog, load_catalog
+from core.skills.loader import load_skills
 from core.team.agent_registry import AgentRegistry
 from core.team.fallback import FallbackManager, FallbackProvider, build_order
 from core.team.team_lead import TeamLead
