@@ -76,7 +76,7 @@ def test_clean_env_preserves_rustup_home(tmp_path, monkeypatch):
     rustup_home = original_home / ".rustup"
     rustup_home.mkdir(parents=True)
 
-    monkeypatch.setenv("HOME", str(original_home))
+    monkeypatch.setattr(isolation.Path, "home", lambda: original_home)
     monkeypatch.delenv("RUSTUP_HOME", raising=False)
 
     env = isolation.clean_env(tmp_path / "sandbox-home")
